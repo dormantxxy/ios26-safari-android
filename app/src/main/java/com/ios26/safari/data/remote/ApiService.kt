@@ -20,7 +20,7 @@ import retrofit2.http.POST
  *
  * 鉴权（§2.3）：
  * - health / discover / updates 匿名可访问；
- * - sync/* 与 reader/extract 需 Bearer Token，由 AuthInterceptor 统一注入，接口层不显式声明 header。
+ * - sync 与 reader/extract 相关接口需 Bearer Token，由 AuthInterceptor 统一注入，接口层不显式声明 header。
  */
 interface ApiService {
 
