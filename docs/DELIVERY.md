@@ -148,7 +148,30 @@ API_TOKEN='your-strong-token' java -jar build/libs/safari-backend-all.jar
 
 ---
 
-## 7. 文件索引
+## 7. 构建结果（已验证）
+
+| 验证项 | 结果 |
+|---|---|
+| 本地 `./gradlew assembleDebug` | **BUILD SUCCESSFUL**（40 tasks，JDK17 + SDK35） |
+| GitHub Actions CI（run #49934395649） | **conclusion: success**，artifact `ios26-safari-debug-apk` |
+| APK 元数据 | 包名 `com.ios26.safari` / v1.0.0 / minSdk 24 / targetSdk 35 / label "Safari" |
+| 权限 | INTERNET / ACCESS_NETWORK_STATE / POST_NOTIFICATIONS / WRITE_EXTERNAL_STORAGE(maxSdk28) |
+| 签名 | APK Signature Scheme v2 有效（debug keystore） |
+| 成品大小 | 约 19 MB |
+
+**成品 APK**（`/workspace/交付/`）：
+- `Safari-iOS26-复刻-v1.0.0-CI构建.apk` —— GitHub Actions CI 构建产物（主交付）
+- `Safari-iOS26-复刻-v1.0.0-debug.apk` —— 本地编译产物（校验备份）
+- 两份源于同一源码，因构建路径与 debug 签名不同导致字节不同（非确定性构建，均有效可安装）。
+
+**源码仓库**：https://github.com/dormantxxy/ios26-safari-android （CI 历史含 4 轮构建，最终 success）
+**CI 构建记录**：https://github.com/dormantxxy/ios26-safari-android/actions/runs/49934395649
+
+> 构建过程中修复的问题（供追溯）：① CI `setup-android@v3` 与新版 cmdline-tools 不兼容 → 改用直接 sdkmanager；② ApiService.kt 注释内 `sync/*` 触发未闭合块注释 → 改写注释；③ UI 6 处缺失 import 与 lambda 类型推断 → 逐一补全修复。
+
+---
+
+## 8. 文件索引
 
 - 技术决策：`docs/TECH_DECISIONS.md`
 - 接口契约：`docs/API_CONTRACT.md`、`docs/ApiModels.kt`
