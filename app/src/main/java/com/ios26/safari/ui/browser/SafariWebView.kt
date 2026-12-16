@@ -67,7 +67,7 @@ internal class SafariWebView @JvmOverloads constructor(
         webViewClient = object : WebViewClient() {
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 super.onPageStarted(view, url, favicon)
-                url?.let(onPageStartedCallback)
+                onPageStartedCallback?.invoke(url ?: "")
                 notifyNavState()
             }
 
@@ -110,7 +110,7 @@ internal class SafariWebView @JvmOverloads constructor(
 
             override fun onReceivedTitle(view: WebView?, title: String?) {
                 super.onReceivedTitle(view, title)
-                title?.let(onTitleCallback)
+                onTitleCallback?.invoke(title ?: "")
             }
         }
     }

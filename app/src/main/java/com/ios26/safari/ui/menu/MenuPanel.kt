@@ -1,5 +1,6 @@
 package com.ios26.safari.ui.menu
 
+import androidx.compose.runtime.Composable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

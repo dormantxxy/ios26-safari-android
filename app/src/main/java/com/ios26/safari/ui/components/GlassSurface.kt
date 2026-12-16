@@ -192,10 +192,14 @@ internal class GlassBackgroundView(context: Context) : View(context) {
 
     @RequiresApi(Build.VERSION_CODES.S)
     private fun applyRenderEffect(radius: Float) {
-        renderEffect = RenderEffect.createBlurEffect(
-            radius.coerceIn(1f, 64f),
-            radius.coerceIn(1f, 64f),
-            Shader.TileMode.CLAMP,
+        // 显式调用 View#setRenderEffect（API 31+），避免 Kotlin 合成属性 renderEffect 解析失败。
+        // 这是 API 31+ 真高斯模糊的唯一实现，保留不可删除；非实验性 Compose API。
+        setRenderEffect(
+            RenderEffect.createBlurEffect(
+                radius.coerceIn(1f, 64f),
+                radius.coerceIn(1f, 64f),
+                Shader.TileMode.CLAMP,
+            )
         )
     }
 
