@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+local.properties
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Signing
+*.jks
+*.keystore
+keystore.properties
+
+# Local artifacts
+*.apk
+captures/

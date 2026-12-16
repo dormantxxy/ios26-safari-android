@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自适应图标前景：Safari 风格指南针（白色外盘 + 蓝色中心，位于安全区内） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,54 A22,22 0 1,0 76,54 A22,22 0 1,0 32,54 Z" />
+    <path
+        android:fillColor="#007AFF"
+        android:pathData="M44,54 A10,10 0 1,0 64,54 A10,10 0 1,0 44,54 Z" />
+</vector>
